@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crop Recommendation System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>🌾 Crop Recommendation System</h1>
+    <form id="cropForm">
+      <input type="number" name="N" placeholder="Nitrogen (N)" required />
+      <input type="number" name="P" placeholder="Phosphorus (P)" required />
+      <input type="number" name="K" placeholder="Potassium (K)" required />
+      <input type="number" name="temperature" placeholder="Temperature (°C)" step="0.1" required />
+      <input type="number" name="humidity" placeholder="Humidity (%)" step="0.1" required />
+      <input type="number" name="ph" placeholder="Soil pH" step="0.1" required />
+      <input type="number" name="rainfall" placeholder="Rainfall (mm)" step="0.1" required />
+      <button type="submit">Recommend Crop</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("cropForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      const res = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      const result = await res.json();
+      document.getElementById("result").innerHTML = `<h2>✅ Recommended Crop: ${result.crop}</h2>`;
+    });
+  </script>
+</body>
+</html>
